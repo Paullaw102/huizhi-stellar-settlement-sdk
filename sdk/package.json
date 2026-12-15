@@ -1,0 +1,14 @@
+{
+  "name": "@huizhipay/stellar-settlement-sdk",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Read-only Stellar Mainnet Horizon path-payment quote and SEP-24 anchor discovery toolkit",
+  "scripts": {
+    "demo": "ts-node stellarHorizonKit.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.6.0"
+  }
+}
