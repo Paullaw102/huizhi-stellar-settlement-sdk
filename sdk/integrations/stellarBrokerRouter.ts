@@ -101,7 +101,7 @@ async function queryHorizonStrictSend(
   try {
     const resp = await fetch(`${horizonUrl.replace(/\/$/, "")}/paths/strict-send?${qs.toString()}`, {
       headers: { Accept: "application/json" },
-      signal: AbortSignal.timeout(5000),
+      signal: AbortSignal.timeout(15000),
     });
     const latencyMs = Date.now() - startedAt;
     if (!resp.ok) {
@@ -162,7 +162,7 @@ async function queryHorizonStrictSend(
       impliedRate: null,
       routePath: [],
       latencyMs: Date.now() - startedAt,
-      note: err instanceof Error ? err.message : "HORIZON_FETCH_ERROR",
+      note: err instanceof Error ? `${err.message} (${(err as any).cause?.code || (err as any).cause?.message || "no-cause"})` : "HORIZON_FETCH_ERROR",
     };
   }
 }
@@ -184,7 +184,7 @@ async function queryStellarBrokerEstimate(
   try {
     const resp = await fetch(endpoint, {
       headers: { Accept: "application/json" },
-      signal: AbortSignal.timeout(4500),
+      signal: AbortSignal.timeout(10000),
     });
     const latencyMs = Date.now() - startedAt;
     if (!resp.ok) {
@@ -275,7 +275,7 @@ export async function quoteBestStellarRoute(
   );
 
   if (!candidates.length) {
-    throw new Error("No valid Stellar liquidity quote returned from Broker or Horizon");
+    throw new Error(`No valid Stellar liquidity quote (Broker: ${fullBroker.note || "err"} | Horizon: ${fullHorizon.note || "err"})`);
   }
 
   candidates.sort((a, b) => b.destinationAmount - a.destinationAmount);
