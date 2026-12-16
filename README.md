@@ -1,6 +1,6 @@
 # HuizhiPay Stellar Settlement SDK & Soroban Escrow
 
-Non-custodial B2B cross-border settlement, treasury routing, and milestone escrow for **HuizhiPay** (`huizhipay.com` / `app.huizhipay.org` / `ops.huizhipay.org`) on **Stellar** and **Soroban**.
+Non-custodial B2B cross-border settlement, treasury routing, and milestone escrow for **HuizhiPay** ([huizhipay.com](https://huizhipay.com) | [app.huizhipay.org](https://app.huizhipay.org) | [ops.huizhipay.org](https://ops.huizhipay.org)) on **Stellar** and **Soroban**.
 
 > **Non-Custodial & Security Boundary:** This repository contains open-source integration modules and reference contracts only. HuizhiPay never custodies customer private keys or pools client funds, pins verified asset issuers (`USDC`, `EURC`), enforces protocol-level fee ceilings (`<= 300 bps`), and binds settlements to `SHA-256` blinded digests with zero plaintext PII on-chain.
 
@@ -15,7 +15,8 @@ Non-custodial B2B cross-border settlement, treasury routing, and milestone escro
 | **Contract ID** | `CDT2WYH3PZ6BR6SVXAQJLATLA2JUQE5RSDNQ2DS7OIBTT5AN66Y25ZVU` |
 | **WASM Hash** | `2902a25eef5f63371a6819f853525f0ad0cfd938511a4f98454feef6a989542a` |
 | **Deploy Tx Hash** | `07d0cd7a9826e945a0974de47217571b05b13cb27d629b66d75d41a8827718cc` |
-| **Explorer** | `https://stellar.expert/explorer/testnet/contract/CDT2WYH3PZ6BR6SVXAQJLATLA2JUQE5RSDNQ2DS7OIBTT5AN66Y25ZVU` |
+| **Live Sample Order Hash** | `6875697a68695f7374656c6c61725f746573746e65745f6f726465725f303031` |
+| **Explorer** | [View on Stellar Expert](https://stellar.expert/explorer/testnet/contract/CDT2WYH3PZ6BR6SVXAQJLATLA2JUQE5RSDNQ2DS7OIBTT5AN66Y25ZVU) |
 
 ---
 
@@ -58,6 +59,8 @@ huizhi-stellar-settlement-sdk/
 
 ## Quick Start (Local Run)
 
+**Prerequisites:** `Node.js 18+` for the TypeScript SDK; `Rust` and `Stellar CLI` (optional) for building or querying the Soroban contract.
+
 ### 1. Run the 5-Block Integration Demo
 
 ```bash
@@ -66,15 +69,21 @@ npm install
 npm run demo:integrations
 ```
 
-### 2. Build & Inspect the Soroban Contract
+### 2. Build & Inspect the Deployed Soroban Contract (Read-Only, No Private Key Required)
 
 ```bash
 cd contracts/huizhi_escrow
 stellar contract build
 stellar contract invoke \
   --id CDT2WYH3PZ6BR6SVXAQJLATLA2JUQE5RSDNQ2DS7OIBTT5AN66Y25ZVU \
-  --source huizhi-testnet \
+  --source-account GD2ITC4U3KO6ZDBOYXWFH565USXXMVFGM3YYQRLNWXD7BNFPTZMUMX4Y \
   --network testnet \
   -- get_escrow \
   --order_hash 6875697a68695f7374656c6c61725f746573746e65745f6f726465725f303031
 ```
+
+---
+
+## License
+
+MIT
